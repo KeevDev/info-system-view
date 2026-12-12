@@ -5,7 +5,7 @@ const MODULOS = [
   { i: FileText, t: "Facturación electrónica", d: "Cada tiquete sale como factura electrónica DIAN a través de Siigo, con CUFE y QR en segundos." },
   { i: RefreshCw, t: "Rodamiento y despacho", d: "Turnos, intervalos de salida, planillas de viaje y confirmación de llegadas por ruta y taquilla." },
   { i: Wallet, t: "Recaudos y cierre de caja", d: "Consolidado por despachador y taquilla, conceptos descontados al conductor y cuadre del día." },
-  { i: ClipboardCheck, t: "Alistamientos y Supertransporte", d: "Alistamiento diario, inspecciones y reporte de despachos a la Superintendencia de Transporte." },
+  { i: ClipboardCheck, t: "Alistamientos y Supertransporte", d: "Alistamiento diario, inspecciones, mantenimientos y novedades reportados al Vigía 2 de la Supertransporte." },
   { i: Wrench, t: "Mantenimiento y taller", d: "Preventivo y correctivo, órdenes de trabajo, facturación del taller e historial por vehículo." },
   { i: Bus, t: "Vehículos y documentos", d: "SOAT, técnico-mecánica, tarjeta de operación y pólizas con alertas antes de que venzan." },
   { i: MapPinned, t: "GPS y kilometraje", d: "Historial de recorridos, puntos de control y kilometraje para programar el mantenimiento." },

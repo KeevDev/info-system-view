@@ -31,7 +31,7 @@ export function Portada() {
             <MessageCircle className="h-4 w-4 text-[#25d366]" /> ¿Prefieres hablar ya? Escríbenos al WhatsApp {SITIO.whatsappVisible}
           </a>
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-            <li>✓ Factura electrónica DIAN</li><li>✓ Integrado con Supertransporte</li><li>✓ En el celular</li>
+            <li>✓ Factura electrónica DIAN</li><li>✓ Reporte al Vigía 2 (Supertransporte)</li><li>✓ En el celular</li>
           </ul>
         </div>
         <div className="relative mx-auto w-full max-w-2xl pb-20 pl-10 lg:max-w-none lg:pl-16">
