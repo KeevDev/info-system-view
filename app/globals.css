@@ -1,128 +1,71 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  /* Paleta de colores profesional para transporte: azul confiable, verde tecnológico, neutrales limpios */
-  --background: oklch(0.99 0.002 240);
-  --foreground: oklch(0.15 0.01 240);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 240);
-  --primary: oklch(0.45 0.15 240); /* Azul profesional */
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.55 0.12 160); /* Verde tecnológico */
-  --secondary-foreground: oklch(0.99 0 0);
-  --muted: oklch(0.96 0.005 240);
-  --muted-foreground: oklch(0.5 0.01 240);
-  --accent: oklch(0.55 0.12 160);
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.005 240);
-  --input: oklch(0.9 0.005 240);
-  --ring: oklch(0.45 0.15 240);
-  --chart-1: oklch(0.45 0.15 240);
-  --chart-2: oklch(0.55 0.12 160);
-  --chart-3: oklch(0.6 0.1 200);
-  --chart-4: oklch(0.65 0.08 280);
-  --chart-5: oklch(0.7 0.12 140);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+/* Paleta de SystemView (la misma de la plataforma): azul noche del menú, azules del logo
+   y el degradado de los botones principales. Sin modo oscuro: la página es una sola. */
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --color-noche-950: #01111f;
+  --color-noche-900: #011d3b;
+  --color-noche-800: #012144;
+  --color-noche-700: #0a2f5c;
+  --color-marca: #01507f;
+  --color-marca-claro: #1e88c8;
+  --color-cielo: #4facfe;
+  --color-azul: #1d4ed8;
+  --color-violeta-1: #667eea;
+  --color-violeta-2: #764ba2;
+  --color-fondo: #f4f7fb;
+  --color-borde: #e0e6ee;
 }
 
-.dark {
-  /* Tema oscuro con colores ajustados para mantener contraste y profesionalismo */
-  --background: oklch(0.12 0.01 240);
-  --foreground: oklch(0.97 0.005 240);
-  --card: oklch(0.15 0.01 240);
-  --card-foreground: oklch(0.97 0.005 240);
-  --popover: oklch(0.15 0.01 240);
-  --popover-foreground: oklch(0.97 0.005 240);
-  --primary: oklch(0.6 0.15 240);
-  --primary-foreground: oklch(0.12 0.01 240);
-  --secondary: oklch(0.65 0.12 160);
-  --secondary-foreground: oklch(0.12 0.01 240);
-  --muted: oklch(0.2 0.01 240);
-  --muted-foreground: oklch(0.65 0.01 240);
-  --accent: oklch(0.65 0.12 160);
-  --accent-foreground: oklch(0.12 0.01 240);
-  --destructive: oklch(0.6 0.2 27.325);
-  --destructive-foreground: oklch(0.97 0.005 240);
-  --border: oklch(0.25 0.01 240);
-  --input: oklch(0.25 0.01 240);
-  --ring: oklch(0.6 0.15 240);
-  --chart-1: oklch(0.6 0.15 240);
-  --chart-2: oklch(0.65 0.12 160);
-  --chart-3: oklch(0.7 0.1 200);
-  --chart-4: oklch(0.75 0.08 280);
-  --chart-5: oklch(0.8 0.12 140);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: #fff; color: #10233d; -webkit-font-smoothing: antialiased; }
+
+.btn-principal {
+  background-image: linear-gradient(135deg, var(--color-violeta-1), var(--color-violeta-2));
+  color: #fff;
+  box-shadow: 0 8px 24px -8px rgb(102 126 234 / .6);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-principal:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgb(118 75 162 / .7); }
+
+.texto-degradado {
+  background-image: linear-gradient(90deg, #4facfe, #8fb6ff 45%, #b59cff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-@theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+.fondo-noche {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgb(30 136 200 / .35), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(118 75 162 / .30), transparent 60%),
+    linear-gradient(180deg, var(--color-noche-900), var(--color-noche-950));
+}
+.rejilla {
+  background-image: linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+/* Carrusel de empresas: dos copias de la lista que se desplazan sin fin. */
+@keyframes desfile { to { transform: translateX(-50%); } }
+.desfile { animation: desfile 40s linear infinite; }
+.desfile:hover { animation-play-state: paused; }
+.bordes-difusos { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+
+/* Bus que recorre la carretera del encabezado. */
+@keyframes recorrido { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+.bus-recorre { animation: recorrido 26s linear infinite; }
+.bus-recorre-lento { animation: recorrido 40s linear infinite; animation-delay: -18s; }
+@keyframes rueda { to { transform: rotate(360deg); } }
+.rueda { animation: rueda .8s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes rayas { to { stroke-dashoffset: -80; } }
+.rayas { animation: rayas 1.2s linear infinite; }
+
+@keyframes flotar { 50% { transform: translateY(-10px); } }
+.flotar { animation: flotar 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .desfile, .bus-recorre, .bus-recorre-lento, .rueda, .rayas, .flotar { animation: none; }
+  html { scroll-behavior: auto; }
 }
