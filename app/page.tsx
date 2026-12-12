@@ -1,27 +1,33 @@
-import { Header } from "@/components/header"
-import { HeroSection } from "@/components/hero-section"
-import { ModulesSection } from "@/components/modules-section"
-import { MockupSection } from "@/components/mockup-section"
-import { IntegrationsSection } from "@/components/integrations-section"
-import { BenefitsSection } from "@/components/benefits-section"
-import { QuoteForm } from "@/components/quote-form"
-import { Footer } from "@/components/footer"
+import { Encabezado } from "@/components/encabezado"
+import { Portada } from "@/components/portada"
+import { Clientes } from "@/components/clientes"
+import { QueEs } from "@/components/que-es"
+import { Modulos } from "@/components/modulos"
+import { Galeria } from "@/components/galeria"
+import { Integraciones } from "@/components/integraciones"
+import { Nosotros } from "@/components/nosotros"
+import { Preguntas } from "@/components/preguntas"
+import { Contacto } from "@/components/contacto"
+import { Pie } from "@/components/pie"
+import { WhatsappFlotante } from "@/components/whatsapp"
 
-export default function Home() {
+export default function Inicio() {
   return (
-    <div className="min-h-screen">
-      <div className="relative z-20">
-        <Header />
-      </div>
-      <main className="relative z-10">
-        <HeroSection />
-        <ModulesSection />
-        <MockupSection />
-        <IntegrationsSection />
-        <BenefitsSection />
-        <QuoteForm />
+    <>
+      <Encabezado />
+      <main>
+        <Portada />
+        <Clientes />
+        <QueEs />
+        <Modulos />
+        <Galeria />
+        <Integraciones />
+        <Nosotros />
+        <Preguntas />
+        <Contacto />
       </main>
-      <Footer />
-    </div>
+      <Pie />
+      <WhatsappFlotante />
+    </>
   )
 }
