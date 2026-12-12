@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "rodamiento de vehículos", "despacho de buses", "planilla de viaje", "facturación electrónica de tiquetes",
     "factura electrónica transporte Siigo", "Supertransporte alistamiento", "software para cooperativas de transporte",
     "software para empresas de transporte Colombia", "recaudo transporte", "cierre de caja taquilla",
+    "integración Siigo transporte", "software transporte Supertransporte", "pagos QR Bold taquilla", "GPS para buses",
   ],
   authors: [{ name: "SystemView" }],
   creator: "SystemView",
