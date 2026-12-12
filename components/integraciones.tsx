@@ -4,10 +4,14 @@ import { Check, Printer } from "lucide-react"
 type Integracion = { t: string; d: string; logo?: string; ancho?: number; alto?: number; texto?: React.ReactNode }
 
 // Con quién está conectado SystemView. Los logos son de cada marca (uso solo para identificarlas).
+const SUPER = {
+  t: "Superintendencia de Transporte · Vigía 2",
+  d: "SystemView, con su aliado tecnológico reconocido por la Supertransporte, reporta al Vigía 2: alistamientos, despachos y llegadas, mantenimientos preventivos y correctivos, y novedades. Además lleva el control de documentos de los vehículos (SOAT, tarjetas de operación y pólizas) con alertas de vencimiento.",
+  puntos: ["Alistamientos", "Despachos y llegadas", "Mantenimientos preventivos y correctivos", "Novedades", "SOAT, tarjetas de operación y pólizas"],
+}
+
 const INTEGRACIONES: Integracion[] = [
-  { t: "Siigo", d: "Factura electrónica de tiquetes, recibos y notas crédito; clientes y productos sincronizados.", logo: "/integraciones/siigo.svg", ancho: 750, alto: 750 },
-  { t: "DIAN", d: "Las facturas llegan a la DIAN por Siigo y el tiquete muestra el CUFE y el QR en segundos.", texto: <span className="text-3xl font-extrabold tracking-wide text-[#13306b]">DIAN</span> },
-  { t: "Superintendencia de Transporte", d: "Envío de despachos y alistamientos al integrador de la Supertransporte.", logo: "/integraciones/supertransporte.png", ancho: 600, alto: 142 },
+  { t: "Siigo · DIAN", d: "Factura electrónica de tiquetes, recibos y notas crédito ante la DIAN por Siigo; el tiquete muestra el CUFE y el QR en segundos.", logo: "/integraciones/siigo.svg", ancho: 750, alto: 750 },
   { t: "Bold", d: "Cobro con código QR en la taquilla, identificado por datáfono y conciliado con la venta.", texto: <span className="text-3xl font-extrabold tracking-tight text-[#121e6c]">bold<span className="text-[#ee424e]">.</span></span> },
   { t: "GPS Avanti", d: "Posición, historial de recorridos y kilometraje de la flota dentro de SystemView.", texto: <span className="text-2xl font-bold text-marca">Avanti <span className="font-semibold text-marca-claro">GPS</span></span> },
   { t: "Telegram", d: "Avisos de la operación al celular: vencimientos, novedades, alertas y solicitudes.", logo: "/integraciones/telegram.svg", ancho: 24, alto: 24 },
@@ -34,13 +38,27 @@ export function Integraciones() {
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-noche-900 md:text-4xl">Conectado con las entidades y herramientas que ya usas</h2>
             <p className="mt-5 text-lg text-slate-600">SystemView habla directamente con la facturación, los entes de control, los pagos y el GPS. Sin digitar dos veces.</p>
           </div>
-          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article className="mt-14 grid grid-cols-1 items-center gap-8 rounded-2xl border border-marca-claro/40 bg-white p-6 shadow-sm md:grid-cols-[260px_1fr] md:p-8">
+            <div className="flex justify-center md:justify-start">
+              <Image src="/integraciones/supertransporte.png" alt="Logo Vigilado Supertransporte" width={600} height={142} className="h-auto w-full max-w-[260px]" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-noche-900">{SUPER.t}</h3>
+              <p className="mt-2 leading-relaxed text-slate-600">{SUPER.d}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {SUPER.puntos.map((p) => (
+                  <li key={p} className="rounded-full bg-[#eaf3fb] px-3 py-1 text-xs font-semibold text-marca">{p}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {INTEGRACIONES.map((x) => (
-              <article key={x.t} className="flex flex-col rounded-2xl border border-borde bg-white p-6 shadow-sm transition-colors hover:border-marca-claro">
+              <article key={x.t} className={`flex flex-col rounded-2xl border border-borde bg-white p-6 shadow-sm transition-colors hover:border-marca-claro`}>
                 <div className="flex h-16 items-center">
                   {x.logo ? (
                     <Image src={x.logo} alt={`Logo de ${x.t}`} width={x.ancho} height={x.alto}
-                      className={x.ancho === x.alto ? (x.t === "Siigo" ? "h-16 w-auto scale-[1.6] origin-left" : "h-12 w-12") : "h-11 w-auto max-w-full object-contain"} />
+                      className={x.ancho === x.alto ? (x.t.startsWith("Siigo") ? "h-16 w-auto scale-[1.6] origin-left" : "h-12 w-12") : "h-11 w-auto max-w-full object-contain"} />
                   ) : x.texto}
                 </div>
                 <h3 className="mt-4 font-semibold text-noche-900">{x.t}</h3>

@@ -18,7 +18,7 @@ export const PREGUNTAS = [
   },
   {
     p: "¿Sirve para reportar a la Superintendencia de Transporte?",
-    r: "Sí. SystemView está integrado con la Superintendencia de Transporte para el reporte de despachos y alistamientos, y lleva el control de documentos de los vehículos (SOAT, revisión técnico-mecánica, tarjeta de operación y pólizas) con alertas de vencimiento.",
+    r: "Sí. SystemView, con su aliado tecnológico reconocido por la Supertransporte, reporta al Vigía 2: alistamientos, despachos y llegadas, mantenimientos preventivos y correctivos, y novedades. Además lleva el control de documentos de los vehículos (SOAT, tarjetas de operación y pólizas) con alertas de vencimiento.",
   },
   {
     p: "¿Para qué tipo de empresas es?",
