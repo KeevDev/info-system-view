@@ -19,6 +19,8 @@ export function Pie() {
             <li><a href="#plataforma" className="hover:text-white">Qué es SystemView</a></li>
             <li><a href="#modulos" className="hover:text-white">Módulos</a></li>
             <li><a href="#app" className="hover:text-white">Pantallas</a></li>
+            <li><a href="#integraciones" className="hover:text-white">Integraciones</a></li>
+            <li><a href="#clientes" className="hover:text-white">Clientes</a></li>
             <li><a href="#nosotros" className="hover:text-white">Quiénes somos</a></li>
             <li><a href="#preguntas" className="hover:text-white">Preguntas frecuentes</a></li>
           </ul>
